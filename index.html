@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> A marketplace for a circular future</div>
+    <h1>One business's<br><em>surplus</em> is another's<br>raw material.</h1>
+    <p class="hero-lead">Give reusable industrial materials a second life. Discover surplus resources, connect with businesses and keep valuable materials in circulation.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('marketplace') }}">Explore materials <span>↗</span></a><a class="btn btn-light" href="{{ url_for('register') }}">Join the network</a></div>
+    <div class="hero-note"><span class="avatar-stack"><i>♻</i><i>↗</i><i>✓</i></span><span>Better resources. Smarter connections.</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="art-center"><span>↻</span><b>REUSE<br>REIMAGINE<br>RECONNECT</b></div>
+    <div class="float-card card-top"><span class="mini-icon">▦</span><div><b>Materials</b><small>Ready for a new life</small></div></div>
+    <div class="float-card card-bottom"><span class="mini-icon green">✓</span><div><b>Shared value</b><small>Created together</small></div></div>
+    <span class="leaf leaf-a">✳</span><span class="leaf leaf-b">✦</span>
+  </div>
+</section>
+<section class="stats-strip">
+  <div><strong>{{ stats['listing_count'] }}</strong><span>Available listings</span></div>
+  <div><strong>{{ "%.0f"|format(stats['quantity']) }}</strong><span>Listed material units*</span></div>
+  <div><strong>{{ "%.0f"|format(completed) }}</strong><span>Completed exchange units*</span></div>
+  <p>*Quantities are shown in the units supplied by users and are not combined into a common weight.</p>
+</section>
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">Explore the marketplace</div><h2>Resources deserve<br>a second chance.</h2></div><a class="text-link" href="{{ url_for('marketplace') }}">View all materials ↗</a></div>
+  <div class="listing-grid">
+    {% for item in listings %}
+    <article class="material-card">
+      <div class="material-visual visual-{{ loop.index }}"><span>{{ item['category'] }}</span><b>{{ '▤' if item['category']=='Textile' else '⬡' if item['category']=='Plastic' else '◈' }}</b></div>
+      <div class="material-body"><div class="card-meta"><span>{{ item['location'] }}</span><span class="available">● Available</span></div><h3>{{ item['title'] }}</h3><p>{{ item['description']|truncate(105) }}</p><div class="material-bottom"><b>{{ item['quantity']|round(1) }} {{ item['unit'] }}</b><a href="{{ url_for('listing_detail', listing_id=item['id']) }}">View details →</a></div></div>
+    </article>
+    {% else %}
+    <div class="empty-state">No materials have been listed yet. Be the first to add a resource.</div>
+    {% endfor %}
+  </div>
+</section>
+<section class="how-section">
+  <div class="eyebrow">How it works</div><h2>Three steps. A better cycle.</h2>
+  <div class="steps">
+    <div class="step"><span>01</span><div class="step-icon">▤</div><h3>List your surplus</h3><p>Suppliers share material details, available quantity and quality information.</p></div>
+    <div class="step"><span>02</span><div class="step-icon">⌕</div><h3>Find a match</h3><p>Buyers discover reusable inputs that fit their production needs.</p></div>
+    <div class="step"><span>03</span><div class="step-icon">↻</div><h3>Keep it moving</h3><p>Connect, complete the exchange and track material recovery.</p></div>
+  </div>
+</section>
+<section class="cta-band"><div><div class="eyebrow light-eyebrow">Make waste a resource</div><h2>Let's build a more<br>circular economy.</h2></div><a class="btn btn-white" href="{{ url_for('register') }}">Create your free account ↗</a></section>
+{% endblock %}

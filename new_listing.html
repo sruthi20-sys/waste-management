@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Add material{% endblock %}
+{% block content %}<section class="page-hero compact"><div class="eyebrow">Share a resource</div><h1>Publish a <em>listing.</em></h1><p>Give buyers enough information to decide whether your material suits their needs.</p></section><section class="form-card"><form method="post" class="form two-col">
+<label class="span-two">Material name<input name="title" required placeholder="e.g. Cotton fabric offcuts"></label>
+<label>Category<select name="category" required><option value="">Choose category</option>{% for c in ['Textile','Plastic','Metal','Wood','Paper','Glass','Rubber','Organic','Other'] %}<option>{{ c }}</option>{% endfor %}</select></label>
+<label>Available quantity<input type="number" name="quantity" min="0.01" step="0.01" required></label>
+<label>Unit<select name="unit" required>{% for u in ['kg','tonnes','litres','pieces','metres','boxes'] %}<option>{{ u }}</option>{% endfor %}</select></label>
+<label>Indicative price per unit (₹)<input type="number" name="price" min="0" step="0.01" value="0"></label>
+<label class="span-two">Quality / condition<input name="quality" required placeholder="e.g. Clean, dry, sorted; grade to be verified"></label>
+<label class="span-two">Pickup location<input name="location" required placeholder="City / industrial area"></label>
+<label class="span-two">Description<textarea name="description" rows="4" required placeholder="Describe composition, dimensions, packaging, known limitations…"></textarea></label>
+<div class="span-two form-actions"><a class="btn btn-light" href="{{ url_for('marketplace') }}">Cancel</a><button class="btn btn-primary" type="submit">Publish listing ↗</button></div>
+</form></section>{% endblock %}
